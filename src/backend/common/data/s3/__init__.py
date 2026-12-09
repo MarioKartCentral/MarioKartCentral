@@ -57,14 +57,12 @@ class S3Wrapper:
         await self._client.put_object(Bucket=bucket_name, Key=key, Body=body, ACL=acl)
 
     async def list_objects(self, bucket_name: str) -> list[ObjectTypeDef]:
-        """List objects in a bucket"""
-        try:
-            response = await self._client.list_objects_v2(Bucket=bucket_name)
-            if 'Contents' in response:
-                return response['Contents']
-            return []
-        except Exception:
-            return []
+        """List all objects in a bucket (handles pagination past 1000 keys)"""
+        objects: list[ObjectTypeDef] = []
+        paginator = self._client.get_paginator('list_objects_v2')
+        async for page in paginator.paginate(Bucket=bucket_name):
+            objects.extend(page.get('Contents', []))
+        return objects
 
     async def delete_object(self, bucket_name: str, key: str):
         await self._client.delete_object(Bucket=bucket_name, Key=key)
