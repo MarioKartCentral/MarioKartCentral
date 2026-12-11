@@ -77,7 +77,7 @@ A Svelte component is a `.svelte` file with three sections:
 - **Props**: Use `export let propName` to define component properties
 - **Events**: Components can dispatch custom events with `createEventDispatcher`
 
-For a complete guide, see the [Svelte tutorial](https://svelte.dev/tutorial/basics).
+For a complete guide, see the [Svelte tutorial](https://svelte.dev/tutorial/svelte/welcome-to-svelte).
 
 ### TailwindCSS Basics
 
